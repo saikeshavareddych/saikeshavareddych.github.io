@@ -67,7 +67,6 @@
 <main id="main">
 
 <section class="hero">
-  <canvas id="topology" aria-hidden="true"></canvas>
   <div class="shell hero-inner">
 
     <div>
@@ -77,7 +76,7 @@
       </div>
 
       <h1>
-        Delivery platforms
+        <span class="l1">Delivery platforms</span>
         <span class="l2">on AWS and Azure.</span>
       </h1>
 
@@ -89,7 +88,7 @@
       </p>
 
       <div class="btn-row">
-        <a class="btn btn--primary" href="projects.html">See the builds</a>
+        <a class="btn btn--primary" href="#work">See my work</a>
         <a class="btn btn--ghost" href="resume.html">Read the resume</a>
       </div>
     </div>
@@ -107,7 +106,7 @@
         <input class="term__in" id="term-in" name="cmd" type="text" spellcheck="false"
                autocapitalize="off" autocorrect="off" aria-label="Type a command">
       </form>
-      <p class="term__hint">Try <b>help</b>, <b>whoami</b>, <b>builds</b>, <b>clouds</b>.</p>
+      <p class="term__hint">Try <b>help</b>, <b>whoami</b>, <b>timeline</b>, <b>builds</b>.</p>
     </div>
 
   </div>
@@ -136,6 +135,110 @@
         <div class="metric__k">Years in DevOps</div>
         <div class="metric__n">AWS since 2023, Azure since 2025</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="shell">
+    <div class="section-head" data-enter>
+      <h2>What I have worked on, and when</h2>
+    </div>
+    <p class="disclaimer" data-enter>
+      Client, company and product names are left out on purpose. A green marker
+      means the work is still going.
+    </p>
+    <div class="timeline worklog">
+      <div class="tl-item is-live" data-enter>
+        <p class="when">Oct 2026 to now</p>
+        <div>
+          <h3>Terraform modules for AWS cost control</h3>
+          <p>Fifteen small modules covering idle resources, storage lifecycles, Spot capacity, tag policy and keyless container deploys. Each one was applied, re-planned with no changes and destroyed in a sandbox account before I called it tested.</p>
+          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item is-live" data-enter>
+        <p class="when">Oct 2026 to now</p>
+        <div>
+          <h3>Self-hosted AI services</h3>
+          <p>Infrastructure and release work for a language model running on private hardware instead of a paid API. Sign-in, the model API and monitoring are separate services, reached through a tunnel so the servers stay off the public internet.</p>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Cloudflare Tunnel</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item is-live" data-enter>
+        <p class="when">Sep 2026 to now</p>
+        <div>
+          <h3>Multi-cloud cost platform</h3>
+          <p>The delivery path for an API and web console. CI type-checks, runs the tests, opens every page and clicks through the main flows before a release. Production only accepts commits from main, and is smoke-tested after each deploy.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Helm</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item is-live" data-enter>
+        <p class="when">Sep 2026 to now</p>
+        <div>
+          <h3>Multi-tenant billing platform</h3>
+          <p>Orders, invoicing and payments for many businesses on one system. A deploy takes a backup first, ships a tagged release, checks its health over HTTPS and puts the previous release back if that check fails.</p>
+          <div class="tags"><span class="tag">Docker Compose</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Nginx</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-enter>
+        <p class="when">Sep 2026</p>
+        <div>
+          <h3>Live security competition platform</h3>
+          <p>Isolated practice labs, a scoreboard and monitoring for a two-day live event. I added a second domain in the final days with no downtime, including wildcard certificates for the lab addresses.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Prometheus</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item is-live" data-enter>
+        <p class="when">Dec 2025 to now</p>
+        <div>
+          <h3>Research computing platform</h3>
+          <p>Web, API, compute and job-queue services for long scientific runs. A watchdog restarts whatever hangs. I check that by killing and freezing each service on purpose, and I rehearse restoring the backups.</p>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">systemd</span><span class="tag">Celery</span><span class="tag">PostgreSQL</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-enter>
+        <p class="when">Dec 2024</p>
+        <div>
+          <h3>IoT data application</h3>
+          <p>A containerised React and Django application on EC2 and RDS, with load balancing and auto-scaling to absorb traffic spikes.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Jenkins</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-enter>
+        <p class="when">Sep to Oct 2024</p>
+        <div>
+          <h3>Live IoT dashboards</h3>
+          <p>Real-time dashboards on Elastic Beanstalk with a fully managed AWS pipeline, which took 30% off deployment time.</p>
+          <div class="tags"><span class="tag">Elastic Beanstalk</span><span class="tag">CodePipeline</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-enter>
+        <p class="when">Jul 2024</p>
+        <div>
+          <h3>Hardened application server</h3>
+          <p>A Django site on a dedicated server: key-only SSH, strict firewall rules, scripted deploys and round-the-clock uptime checks.</p>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">Nginx</span><span class="tag">PostgreSQL</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item" data-enter>
+        <p class="when">Sep 2023</p>
+        <div>
+          <h3>Started in DevOps</h3>
+          <p>First role, on AWS: Jenkins and GitHub Actions pipelines, Terraform, and right-sizing what was already running.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">Terraform</span></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -304,6 +407,7 @@
 
 <script src="js/diagrams.js"></script>
 <script src="js/main.js" defer></script>
+<script src="js/backdrop.js" defer></script>
 <script src="js/terminal.js" defer></script>
 </body>
 </html>

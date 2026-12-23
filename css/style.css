@@ -386,17 +386,6 @@ main { padding-bottom: 5rem; }
   border-bottom: 1px solid var(--line);
 }
 
-#topology {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.34;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse 85% 75% at 60% 45%, #000 25%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 45%, #000 25%, transparent 78%);
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -884,8 +873,194 @@ main { padding-bottom: 5rem; }
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
+/* =========================================================================
+   Motion & polish layer
+   ========================================================================= */
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --glow-sig: rgba(255, 146, 69, 0.16);
+}
+html { scrollbar-color: var(--line-bright) var(--void); scrollbar-width: thin; }
+
+/* Cross-page transitions: native, no JS. The nav stays put, content swaps. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root) { animation: vt-out 0.2s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in 0.45s var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in  { from { opacity: 0; transform: translateY(10px); } }
+
+/* Reading progress: a hairline under the nav, driven by scroll position */
+@supports (animation-timeline: scroll()) {
+  .nav::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--signal-dim), var(--signal));
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Nav links: underline draws from the left on hover */
+@media (min-width: 881px) {
+  .nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem; right: 0.75rem; bottom: 0.25rem;
+    height: 1px;
+    background: var(--ink-mid);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.35s var(--ease-out), background 0.2s;
+  }
+  .nav-list a:hover::after { transform: scaleX(1); }
+  .nav-list a[aria-current="page"]::after { background: var(--signal); transform: scaleX(1); }
+  .nav-list a:hover { background: transparent; }
+}
+/* Mobile menu: links settle in one after another */
+@media (max-width: 880px) {
+  .nav-list li { opacity: 0; transform: translateY(-6px); transition: opacity 0.3s, transform 0.4s var(--ease-out); }
+  .nav-list.is-open li { opacity: 1; transform: none; }
+  .nav-list.is-open li:nth-child(2) { transition-delay: 0.04s; }
+  .nav-list.is-open li:nth-child(3) { transition-delay: 0.08s; }
+  .nav-list.is-open li:nth-child(4) { transition-delay: 0.12s; }
+  .nav-list.is-open li:nth-child(5) { transition-delay: 0.16s; }
+}
+
+/* Buttons: tactile press, focus-coloured halo */
+.btn { transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.3s var(--ease), transform 0.15s var(--ease); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn--primary:hover { box-shadow: 0 0 0 4px var(--glow-sig), 0 10px 30px -10px rgba(255, 146, 69, 0.55); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--stream-dim); background: rgba(69, 208, 232, 0.05); }
+
+.hero h1 .l1, .hero h1 .l2 { display: block; }
+
+/* Hero boot: the one orchestrated load sequence */
+.js .hero .locus,
+.js .hero h1 .l1,
+.js .hero h1 .l2,
+.js .hero .lede,
+.js .hero .btn-row { animation: rise 0.9s var(--ease-out) both; }
+.js .hero h1 .l1   { animation-delay: 0.08s; }
+.js .hero h1 .l2   { animation-delay: 0.2s; }
+.js .hero .lede    { animation-delay: 0.34s; }
+.js .hero .btn-row { animation-delay: 0.46s; }
+.js .hero .term    { animation: dock 1.1s var(--ease-out) 0.25s both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes dock {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-8deg) translateX(24px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.term { transition: border-color 0.3s var(--ease), box-shadow 0.4s var(--ease); }
+.term:focus-within {
+  border-color: var(--signal-dim);
+  box-shadow: 0 0 0 1px var(--signal-dim), 0 30px 80px -30px rgba(255, 146, 69, 0.25);
+}
+
+/* Cursor-lit panels: the border catches light where the pointer is */
+@media (hover: hover) {
+  a.panel {
+    background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgba(255, 146, 69, 0.05), transparent 45%),
+      var(--panel);
+    transition: border-color 0.3s var(--ease), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease);
+  }
+  a.panel::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--signal), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+  }
+  a.panel:hover { transform: translateY(-4px); border-color: var(--line-bright); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9); }
+  a.panel:hover::after { opacity: 1; }
+  .build__thumb { overflow: hidden; }
+  .build__thumb svg { transition: transform 0.6s var(--ease-out); }
+  a.build:hover .build__thumb svg { transform: scale(1.035); }
+  .build .open { transition: letter-spacing 0.35s var(--ease-out); }
+  a.build:hover .open { letter-spacing: 0.02em; }
+}
+
+/* Section reveals: the rule draws in, grid items arrive in order */
+.js .section-head[data-enter]::after { transform: scaleX(0); transform-origin: 0 50%; }
+.js .section-head[data-enter].is-in::after { transform: none; transition: transform 1.1s var(--ease-out) 0.15s; }
+
+.js .grid[data-enter] { opacity: 1; transform: none; }
+.js .grid[data-enter] > *,
+.js [data-enter] .metric { opacity: 0; transform: translateY(18px); }
+.js .grid[data-enter].is-in > *,
+.js [data-enter].is-in .metric {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease-out), border-color 0.3s var(--ease), box-shadow 0.4s var(--ease), background 0.3s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s;
+}
+/* Hover lift must not wait on the reveal delay */
+@media (hover: hover) {
+  .js .grid[data-enter].is-in > a.panel:hover { transform: translateY(-4px); transition-delay: 0s; }
+}
+
+.metric { position: relative; transition: background 0.3s var(--ease); }
+.metric::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  height: 2px; width: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.js [data-enter].is-in .metric::before { transform: scaleX(1); transition: transform 1.2s var(--ease-out) calc(var(--i, 0) * 80ms + 0.2s); opacity: 0.6; }
+@media (hover: hover) { .metric:hover { background: var(--panel-high); } }
+
+/* Case-study rail: active marker slides rather than snaps */
+.case-rail a { transition: color 0.2s var(--ease), border-color 0.3s var(--ease), padding-left 0.3s var(--ease-out); }
+.case-rail a.is-active { padding-left: 1.25rem; }
+
+/* Lightbox: open with a short zoom instead of popping */
+.lightbox.is-open { animation: fade 0.25s var(--ease) both; }
+.lightbox.is-open .lightbox__inner { animation: zoom 0.4s var(--ease-out) both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes zoom { from { opacity: 0; transform: scale(0.96); } }
+
+/* Site backdrop (js/backdrop.js) */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Work log: dates in their own column so the years scan straight down */
+.worklog .when { font-variant-numeric: tabular-nums; }
+.worklog .tl-item p:not(.when) { color: var(--ink-mid); margin-bottom: 0.75rem; }
+.worklog .is-live::before { background: var(--ok); }
+@media (min-width: 760px) {
+  .worklog .tl-item { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.5rem; }
+}
+
 /* --- Reduced motion ---------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .js .hero *, .js .grid[data-enter] > *, .js [data-enter] .metric { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js .section-head[data-enter]::after, .js [data-enter] .metric::before { transform: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -893,7 +1068,6 @@ main { padding-bottom: 5rem; }
     transition-duration: 0.001ms !important;
   }
   .js [data-enter] { opacity: 1; transform: none; }
-  #topology { display: none; }
   .brand .caret { animation: none; }
   .skill__fill { transition: none; }
 }

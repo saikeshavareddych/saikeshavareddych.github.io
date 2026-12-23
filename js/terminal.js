@@ -71,6 +71,7 @@
         ["certs", "certification status"],
         ["resume", "view or download the resume"],
         ["contact", "how to reach me"],
+        ["timeline", "what I worked on, and when"],
         ["experience", "where I have worked"],
         ["education", "degrees"],
         ["clear", "clear this screen"]
@@ -109,6 +110,23 @@
         "",
         ["Full detail: /resume.html", "is-dim"]
       ]);
+    },
+
+    timeline: function () {
+      writeAll([
+        ["Newest first. Names left out on purpose.", "is-sig"],
+        "  Oct 2026 to now  Terraform modules for AWS cost control",
+        "  Oct 2026 to now  Self-hosted AI services",
+        "  Sep 2026 to now  Multi-cloud cost platform",
+        "  Sep 2026 to now  Multi-tenant billing platform",
+        "  Sep 2026         Live security competition platform",
+        "  Dec 2025 to now  Research computing platform",
+        "  Dec 2024         IoT data application",
+        "  Sep to Oct 2024  Live IoT dashboards",
+        "  Jul 2024         Hardened application server",
+        "  Sep 2023         Started in DevOps"
+      ]);
+      writeHTML('Details: <a href="#work">the work log</a>');
     },
 
     education: function () {
@@ -222,7 +240,7 @@
     }
   };
 
-  var ALIASES = { ls: "builds", projects: "builds", "?": "help", man: "help", cat: "builds", cd: "exit", pwd: "whoami", about: "whoami", work: "experience", jobs: "experience", exp: "experience", edu: "education", hire: "contact", email: "contact", phone: "contact" };
+  var ALIASES = { ls: "builds", projects: "builds", "?": "help", man: "help", cat: "builds", cd: "exit", pwd: "whoami", about: "whoami", work: "timeline", log: "timeline", jobs: "experience", exp: "experience", edu: "education", hire: "contact", email: "contact", phone: "contact" };
 
   function run(raw) {
     var line = raw.trim();
