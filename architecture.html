@@ -36,10 +36,12 @@
     </button>
     <ul class="nav-list" id="nav-list">
       <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="projects.html">Builds</a></li>
       <li><a href="architecture.html" aria-current="page">Architecture</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="blog.html">Writing</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -58,73 +60,68 @@
 <section class="section">
   <div class="shell">
 
-    <article style="margin-bottom:4rem" data-enter>
+    <article class="plate" data-enter>
       <div class="section-head">
         <h2>Multi-cloud landing zone</h2>
-        <span class="count">01</span>
       </div>
       <div class="diagram" id="dg-1" data-diagram="landing-zone"><noscript><img src="assets/diagrams/landing-zone.png" alt="Multi-cloud landing zone: one Terraform module set provisioning parallel AWS and Azure estates behind a shared control plane."></noscript></div>
       <p class="diagram-caption">
         One Terraform module set, two clouds, one shared control plane for state,
         policy, drift and cost.
-        <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-1" data-zoom-label="Multi-cloud landing zone, enlarged">Enlarge</button>
-        <a class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.25rem" href="projects/multi-cloud-landing-zone.html">Read the build</a>
+        <button class="btn btn--ghost btn--sm" data-zoom="dg-1" data-zoom-label="Multi-cloud landing zone, enlarged">Enlarge</button>
+        <a class="btn btn--ghost btn--sm" href="projects/multi-cloud-landing-zone.html">Read the build</a>
       </p>
     </article>
 
-    <article style="margin-bottom:4rem" data-enter>
+    <article class="plate" data-enter>
       <div class="section-head">
         <h2>AWS DevSecOps pipeline</h2>
-        <span class="count">02</span>
       </div>
       <div class="diagram" id="dg-2" data-diagram="devsecops"><noscript><img src="assets/diagrams/devsecops.png" alt="AWS DevSecOps pipeline: six delivery stages, each with a blocking security gate beneath it, over a supply-chain spine."></noscript></div>
       <p class="diagram-caption">
         Six stages with a blocking gate under each. Nothing here warns; things
         either pass or stop.
-        <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-2" data-zoom-label="AWS DevSecOps pipeline, enlarged">Enlarge</button>
-        <a class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.25rem" href="projects/aws-devsecops-pipeline.html">Read the build</a>
+        <button class="btn btn--ghost btn--sm" data-zoom="dg-2" data-zoom-label="AWS DevSecOps pipeline, enlarged">Enlarge</button>
+        <a class="btn btn--ghost btn--sm" href="projects/aws-devsecops-pipeline.html">Read the build</a>
       </p>
     </article>
 
-    <article style="margin-bottom:4rem" data-enter>
+    <article class="plate" data-enter>
       <div class="section-head">
         <h2>Azure DevOps to AKS</h2>
-        <span class="count">03</span>
       </div>
       <div class="diagram" id="dg-3" data-diagram="aks-platform"><noscript><img src="assets/diagrams/aks-platform.png" alt="Azure DevOps to AKS: templated pipelines into a blue-green cluster with Key Vault secrets and workload identity."></noscript></div>
       <p class="diagram-caption">
         Templated pipelines into a blue-green cluster, with secrets that arrive at
         mount time and an identity per pod.
-        <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-3" data-zoom-label="Azure DevOps to AKS delivery platform, enlarged">Enlarge</button>
-        <a class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.25rem" href="projects/azure-devops-aks-platform.html">Read the build</a>
+        <button class="btn btn--ghost btn--sm" data-zoom="dg-3" data-zoom-label="Azure DevOps to AKS delivery platform, enlarged">Enlarge</button>
+        <a class="btn btn--ghost btn--sm" href="projects/azure-devops-aks-platform.html">Read the build</a>
       </p>
     </article>
 
-    <article style="margin-bottom:4rem" data-enter>
+    <article class="plate" data-enter>
       <div class="section-head">
         <h2>Observability and SLO platform</h2>
-        <span class="count">04</span>
       </div>
       <div class="diagram" id="dg-4" data-diagram="observability"><noscript><img src="assets/diagrams/observability.png" alt="Observability platform: all workloads emit to one OpenTelemetry Collector, fanning out to Prometheus, Loki and Tempo, joined in Grafana."></noscript></div>
       <p class="diagram-caption">
         Everything emits to one collector. What reaches a backend is whatever
         survives sampling and the cardinality cap.
-        <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-4" data-zoom-label="Observability and SLO platform, enlarged">Enlarge</button>
-        <a class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.25rem" href="projects/observability-slo-platform.html">Read the build</a>
+        <button class="btn btn--ghost btn--sm" data-zoom="dg-4" data-zoom-label="Observability and SLO platform, enlarged">Enlarge</button>
+        <a class="btn btn--ghost btn--sm" href="projects/observability-slo-platform.html">Read the build</a>
       </p>
     </article>
 
     <article data-enter>
       <div class="section-head">
         <h2>Hackathon platform</h2>
-        <span class="count">05</span>
       </div>
       <div class="diagram" id="dg-5" data-diagram="hackathon"><noscript><img src="assets/diagrams/hackathon.png" alt="Hackathon platform: a provisioner creating one namespace per team with automatic DNS and TLS, plus a scheduled teardown."></noscript></div>
       <p class="diagram-caption">
         Forty namespaces, automatic DNS and TLS, and a teardown job written before
         the event opened.
-        <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-5" data-zoom-label="Hackathon platform, enlarged">Enlarge</button>
-        <a class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.25rem" href="projects/hackathon-platform-48h.html">Read the build</a>
+        <button class="btn btn--ghost btn--sm" data-zoom="dg-5" data-zoom-label="Hackathon platform, enlarged">Enlarge</button>
+        <a class="btn btn--ghost btn--sm" href="projects/hackathon-platform-48h.html">Read the build</a>
       </p>
     </article>
 
@@ -140,7 +137,7 @@
 
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. Built as a static site, deployed from main.</p>
+    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. DevOps engineer, Hyderabad.</p>
     <div class="foot-links">
       <a href="mailto:saikeshavareddych@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>

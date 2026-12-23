@@ -19,7 +19,7 @@
   var VERT = [
     "precision highp float;",
     "attribute vec4 seed; attribute vec3 box; attribute vec4 globe;",
-    "uniform float t, stage, aspect, px, alpha, hero; uniform vec2 mouse; uniform vec3 ping;",
+    "uniform float t, stage, aspect, px, alpha, hero, push; uniform vec2 mouse; uniform vec3 ping;",
     "varying vec4 col;",
     "const float PI = 3.14159265;",
     "const vec3 AMBER = vec3(1.0,.573,.27), CYAN = vec3(.27,.816,.91), GREEN = vec3(.247,.84,.545), SLATE = vec3(.35,.45,.64);",
@@ -68,8 +68,11 @@
     "  float z = max(p.z + 5.2, .4);",
     "  vec2 n = p.xy * 2.1 / z; n.x /= max(aspect, .75);",
 
+    /* on wide screens the globe sits right of the text */
+    "  n.x += .42 * step(1.1, aspect) * smoothstep(1., 2., s) * (1. - smoothstep(2., 3., s));",
+
     "  vec2 d = (n - mouse) * vec2(aspect, 1.);",
-    "  n += d / (length(d) + .001) * .11 * exp(-dot(d, d) * 14.);",
+    "  n += d / (length(d) + .001) * push * exp(-dot(d, d) * 14.);",
     "  vec2 q = (n - ping.xy) * vec2(aspect, 1.); float ring = length(q) - ping.z * 1.4;",
     "  float hit = exp(-ring * ring * 60.) * exp(-ping.z * 1.6);",
     "  n += q / (length(q) + .001) * hit * .12;",
@@ -159,14 +162,14 @@
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR);
 
   var U = {};
-  ["t", "stage", "aspect", "px", "alpha", "hero", "mouse", "ping"].forEach(function (n) {
+  ["t", "stage", "aspect", "px", "alpha", "hero", "push", "mouse", "ping"].forEach(function (n) {
     U[n] = gl.getUniformLocation(prog, n);
   });
 
   /* --- Which part of the story this page tells ------------------------- */
   var home = !!document.querySelector(".hero");
   var path = location.pathname;
-  var from = home ? 0 : /architecture|resume/.test(path) ? 2 : /project/.test(path) ? 1 : 0;
+  var from = home ? 0 : /architecture|resume|contact/.test(path) ? 2 : /project|work/.test(path) ? 1 : 0;
   var span = home ? 3 : 1;
 
   function targetStage() {
@@ -180,6 +183,7 @@
   }
 
   var stage = targetStage(), hero = heroAmount();
+  var push = 0, moved = false;   /* no dent until there is a cursor */
   var mouse = [0, 0], aim = [0, 0], ping = [0, 0, 9], pingAt = -1e9;
 
   function toNdc(e) { return [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }
@@ -200,6 +204,7 @@
     gl.uniform1f(U.stage, stage);
     gl.uniform1f(U.hero, innerWidth > 940 ? hero : 0);
     gl.uniform1f(U.alpha, (innerWidth > 940 ? (home ? 0.55 : 0.36) + 0.6 * hero : (home ? 0.4 : 0.28) + 0.15 * hero));
+    gl.uniform1f(U.push, push);
     gl.uniform2f(U.mouse, mouse[0], mouse[1]);
     gl.uniform3f(U.ping, ping[0], ping[1], Math.min(9, (now - pingAt) / 1000));
     gl.drawArrays(gl.POINTS, 0, count);
@@ -215,7 +220,7 @@
   }
 
   window.addEventListener("resize", size);
-  if (!coarse) window.addEventListener("pointermove", function (e) { aim = toNdc(e); }, { passive: true });
+  if (!coarse) window.addEventListener("pointermove", function (e) { aim = toNdc(e); moved = true; }, { passive: true });
   window.addEventListener("pointerdown", function (e) {
     ping = toNdc(e); pingAt = performance.now();
   }, { passive: true });
@@ -230,6 +235,7 @@
     var k = 1 - Math.exp(-Math.min(dt, 100) / 180);
     stage += (targetStage() - stage) * k;
     hero += (heroAmount() - hero) * k;
+    if (moved) push += (0.11 - push) * k;
     mouse[0] += (aim[0] - mouse[0]) * k;
     mouse[1] += (aim[1] - mouse[1]) * k;
     draw(now);

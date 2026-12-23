@@ -36,10 +36,12 @@
     </button>
     <ul class="nav-list" id="nav-list">
       <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="projects.html" aria-current="page">Builds</a></li>
       <li><a href="architecture.html">Architecture</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="blog.html">Writing</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -59,17 +61,9 @@
 <section class="section">
   <div class="shell">
 
-    <p class="disclaimer" data-enter>
-      These are self-directed builds, designed on my own time to work through
-      problems I have not met at work yet — not client deliverables. My paid
-      work is on the <a href="resume.html">resume</a>. What these give you is
-      the reasoning: the constraint, the trade-off, and what I got wrong.
-    </p>
-
-    <div class="grid grid--2" data-enter>
+    <div class="buildrows" data-enter>
 
       <a class="panel build" href="projects/multi-cloud-landing-zone.html">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>landing-zone</span><span class="spacer"></span><span>terraform</span></div>
         <div class="build__thumb" data-diagram="landing-zone" aria-hidden="true"><noscript><img src="assets/diagrams/landing-zone.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Multi-cloud landing zone</h3>
@@ -90,7 +84,6 @@
       </a>
 
       <a class="panel build" href="projects/aws-devsecops-pipeline.html">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>devsecops</span><span class="spacer"></span><span>aws</span></div>
         <div class="build__thumb" data-diagram="devsecops" aria-hidden="true"><noscript><img src="assets/diagrams/devsecops.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>AWS DevSecOps pipeline</h3>
@@ -111,7 +104,6 @@
       </a>
 
       <a class="panel build" href="projects/azure-devops-aks-platform.html">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>aks-platform</span><span class="spacer"></span><span>azure</span></div>
         <div class="build__thumb" data-diagram="aks-platform" aria-hidden="true"><noscript><img src="assets/diagrams/aks-platform.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Azure DevOps to AKS delivery platform</h3>
@@ -131,7 +123,6 @@
       </a>
 
       <a class="panel build" href="projects/observability-slo-platform.html">
-        <div class="panel__bar"><i class="dot dot--warn" aria-hidden="true"></i><span>observability</span><span class="spacer"></span><span>multi-cloud</span></div>
         <div class="build__thumb" data-diagram="observability" aria-hidden="true"><noscript><img src="assets/diagrams/observability.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Observability and SLO platform</h3>
@@ -152,7 +143,6 @@
       </a>
 
       <a class="panel build" href="projects/hackathon-platform-48h.html">
-        <div class="panel__bar"><i class="dot dot--alert" aria-hidden="true"></i><span>hackathon</span><span class="spacer"></span><span>48h clock</span></div>
         <div class="build__thumb" data-diagram="hackathon" aria-hidden="true"><noscript><img src="assets/diagrams/hackathon.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Hackathon platform, 48 hours</h3>
@@ -177,10 +167,7 @@
 
 <section class="section cta">
   <div class="shell" data-enter>
-    <div class="panel">
-      <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>open to work</span></div>
-      <div class="panel__body">
-        <h2>Pick one and ask me a hard question about it</h2>
+            <h2>Pick one and ask me a hard question about it</h2>
         <p class="lede">
           The write-ups include what each decision cost and what I would change.
           If you want the reasoning behind any of it, that is the conversation I
@@ -190,8 +177,6 @@
           <a class="btn btn--primary" href="mailto:saikeshavareddych@gmail.com?subject=About%20your%20builds">Email me</a>
           <a class="btn btn--ghost" href="architecture.html">See all the diagrams</a>
         </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -199,7 +184,7 @@
 
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. Built as a static site, deployed from main.</p>
+    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. DevOps engineer, Hyderabad.</p>
     <div class="foot-links">
       <a href="mailto:saikeshavareddych@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>

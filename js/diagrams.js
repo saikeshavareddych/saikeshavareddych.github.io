@@ -209,9 +209,9 @@
 
     b += label(170, 30, "Collect");
     b += node(170, 78, 122, 104, "OTel Collector", null, "ok");
-    b += label(180, 142, "tail sampling");
-    b += label(180, 155, "cardinality caps");
-    b += label(180, 168, "one wire format");
+    b += label(180, 146, "tail sampling");
+    b += label(180, 158, "cardinality caps");
+    b += label(180, 170, "one wire format");
 
     b += link("M134 61 C 152 61 152 100 168 100");
     b += link("M134 109 C 152 109 152 118 168 118");

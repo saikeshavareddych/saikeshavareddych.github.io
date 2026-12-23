@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Sai Keshava Reddy Chinthala</title>
+<meta name="description" content="DevOps work from 2023 to now, with dates and the steps each release goes through.">
+<link rel="canonical" href="https://saikeshavareddych.github.io/work.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work — Sai Keshava Reddy Chinthala">
+<meta property="og:description" content="DevOps work from 2023 to now, with dates and the steps each release goes through.">
+<meta property="og:url" content="https://saikeshavareddych.github.io/work.html">
+<meta name="theme-color" content="#060910">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="prompt">~/</span>saikeshava<span class="tld">.dev</span><span class="caret" aria-hidden="true"></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-list">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="projects.html">Builds</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="blog.html">Writing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="shell page-head">
+  <h1>Work</h1>
+  <p class="lede">
+    What I have worked on since 2023, newest first, and the steps each one goes
+    through. Client, company and product names are left out on purpose.
+  </p>
+</div>
+
+<section class="section">
+  <div class="shell">
+    <div class="jobs">
+      <article class="job" id="cost-modules" data-enter>
+        <div class="job__side">
+          <p class="when is-live">Oct 2026 to now</p>
+          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Terraform modules for AWS cost control</h2>
+          <p>Fifteen modules covering idle resources, storage lifecycles, Spot capacity, tag policy and keyless container deploys. A module only earns the word tested once a second plan shows nothing left to change and a destroy leaves nothing behind.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Plan</li><li>Apply in a sandbox</li><li>Plan again, no changes</li><li>Destroy</li><li>Mark as tested</li></ol>
+        </div>
+      </article>
+
+      <article class="job" id="ai-services" data-enter>
+        <div class="job__side">
+          <p class="when is-live">Oct 2026 to now</p>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Cloudflare Tunnel</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Self-hosted AI services</h2>
+          <p>Infrastructure and release work for a language model running on private hardware instead of a paid API. Sign-in, the model API and monitoring each run as their own service.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Tunnel</li><li>Sign-in</li><li>Model API</li><li>Local model</li></ol>
+        </div>
+      </article>
+
+      <article class="job" id="cost-platform" data-enter>
+        <div class="job__side">
+          <p class="when is-live">Sep 2026 to now</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Helm</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Multi-cloud cost platform</h2>
+          <p>The delivery path for an API and web console. CI does what a careful person would do by hand: it opens every page and clicks through the main flows. Production only accepts commits that are already on main.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Type-check</li><li>Test</li><li>Open every page</li><li>Click the main flows</li><li>Build images</li><li>Deploy</li><li>Smoke test</li></ol>
+        </div>
+      </article>
+
+      <article class="job" id="billing-platform" data-enter>
+        <div class="job__side">
+          <p class="when is-live">Sep 2026 to now</p>
+          <div class="tags"><span class="tag">Docker Compose</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Nginx</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Multi-tenant billing platform</h2>
+          <p>Orders, invoicing and payments for many businesses on one system. With money involved, a failed backup stops the deploy, and a release that fails its health check is replaced by the previous one.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Back up</li><li>Build</li><li>Start</li><li>Check health over HTTPS</li><li>Keep it, or roll back</li></ol>
+        </div>
+      </article>
+
+      <article class="job" id="competition-platform" data-enter>
+        <div class="job__side">
+          <p class="when">Sep 2026</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Prometheus</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Live security competition platform</h2>
+          <p>Isolated practice labs, a scoreboard and monitoring for a two-day live event. In the final days it needed a second domain. Both names ran side by side, so there was never a moment when players could not reach it.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Create the DNS zone</li><li>Issue wildcard certificates</li><li>Serve both names</li><li>Reload without downtime</li></ol>
+        </div>
+      </article>
+
+      <article class="job" id="research-platform" data-enter>
+        <div class="job__side">
+          <p class="when is-live">Dec 2025 to now</p>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">systemd</span><span class="tag">Celery</span><span class="tag">PostgreSQL</span></div>
+        </div>
+        <div class="job__main">
+          <h2>Research computing platform</h2>
+          <p>Web, API, compute and job-queue services for long scientific runs. I test recovery by killing and freezing each service on purpose, and I rehearse restoring the backups instead of assuming they work.</p>
+          <ol class="path" aria-label="Steps, in order"><li>Service hangs</li><li>Watchdog notices</li><li>Restart</li><li>Confirm it is healthy</li></ol>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-head" data-enter><h2>Earlier</h2></div>
+    <ul class="worklist worklist--static" data-enter>
+      <li>
+        <p class="when">Dec 2024</p>
+        <div><h3>IoT data application</h3><p>A containerised React and Django application on EC2 and RDS, with load balancing and auto-scaling to absorb traffic spikes.</p></div>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Jenkins</span></div>
+      </li>
+      <li>
+        <p class="when">Sep to Oct 2024</p>
+        <div><h3>Live IoT dashboards</h3><p>Real-time dashboards on Elastic Beanstalk with a managed AWS pipeline, which took 30% off deployment time.</p></div>
+        <div class="tags"><span class="tag">Elastic Beanstalk</span><span class="tag">CodePipeline</span></div>
+      </li>
+      <li>
+        <p class="when">Jul 2024</p>
+        <div><h3>Hardened application server</h3><p>A Django site on a dedicated server: key-only SSH, strict firewall rules, scripted deploys and round-the-clock uptime checks.</p></div>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">Nginx</span><span class="tag">PostgreSQL</span></div>
+      </li>
+      <li>
+        <p class="when">Sep 2023</p>
+        <div><h3>Started in DevOps</h3><p>First role, on AWS: Jenkins and GitHub Actions pipelines, Terraform, and right-sizing what was already running.</p></div>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">Terraform</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="shell" data-enter>
+    <h2>Want the detail behind one of these?</h2>
+    <p class="lede">I can talk through the decisions, and what I would do differently, without naming anyone.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="contact.html">Get in touch</a><a class="btn btn--ghost" href="resume.html">Read the resume</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. DevOps engineer, Hyderabad.</p>
+    <div class="foot-links">
+      <a href="mailto:saikeshavareddych@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/saikeshavareddych" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script src="js/backdrop.js" defer></script>
+</body>
+</html>

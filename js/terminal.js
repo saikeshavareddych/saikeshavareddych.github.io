@@ -126,7 +126,7 @@
         "  Jul 2024         Hardened application server",
         "  Sep 2023         Started in DevOps"
       ]);
-      writeHTML('Details: <a href="#work">the work log</a>');
+      writeHTML('Details: <a href="work.html">work.html</a>');
     },
 
     education: function () {

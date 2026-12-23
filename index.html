@@ -56,10 +56,12 @@
     </button>
     <ul class="nav-list" id="nav-list">
       <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="projects.html">Builds</a></li>
       <li><a href="architecture.html">Architecture</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a href="blog.html">Writing</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -88,7 +90,7 @@
       </p>
 
       <div class="btn-row">
-        <a class="btn btn--primary" href="#work">See my work</a>
+        <a class="btn btn--primary" href="work.html">See my work</a>
         <a class="btn btn--ghost" href="resume.html">Read the resume</a>
       </div>
     </div>
@@ -116,22 +118,22 @@
   <div class="shell" data-enter>
     <div class="metrics">
       <div class="metric">
-        <div class="metric__v"><span data-count="40" data-suffix="%">0%</span></div>
+        <div class="metric__v"><span data-count="40" data-suffix="%">40%</span></div>
         <div class="metric__k">Faster deployments</div>
         <div class="metric__n">Jenkins and GitHub Actions pipelines</div>
       </div>
       <div class="metric">
-        <div class="metric__v"><span data-count="25" data-suffix="%">0%</span></div>
+        <div class="metric__v"><span data-count="25" data-suffix="%">25%</span></div>
         <div class="metric__k">Lower monthly cloud spend</div>
         <div class="metric__n">EC2 right-sizing and cost controls</div>
       </div>
       <div class="metric">
-        <div class="metric__v"><span data-count="60" data-suffix="%">0%</span></div>
+        <div class="metric__v"><span data-count="60" data-suffix="%">60%</span></div>
         <div class="metric__k">Less manual setup time</div>
         <div class="metric__n">provisioning moved into Terraform</div>
       </div>
       <div class="metric">
-        <div class="metric__v"><span data-count="3">0</span></div>
+        <div class="metric__v"><span data-count="3">3</span></div>
         <div class="metric__k">Years in DevOps</div>
         <div class="metric__n">AWS since 2023, Azure since 2025</div>
       </div>
@@ -142,103 +144,43 @@
 <section class="section" id="work">
   <div class="shell">
     <div class="section-head" data-enter>
-      <h2>What I have worked on, and when</h2>
+      <h2>Recent work</h2>
     </div>
-    <p class="disclaimer" data-enter>
-      Client, company and product names are left out on purpose. A green marker
-      means the work is still going.
-    </p>
-    <div class="timeline worklog">
-      <div class="tl-item is-live" data-enter>
-        <p class="when">Oct 2026 to now</p>
-        <div>
-          <h3>Terraform modules for AWS cost control</h3>
-          <p>Fifteen small modules covering idle resources, storage lifecycles, Spot capacity, tag policy and keyless container deploys. Each one was applied, re-planned with no changes and destroyed in a sandbox account before I called it tested.</p>
-          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item is-live" data-enter>
-        <p class="when">Oct 2026 to now</p>
-        <div>
-          <h3>Self-hosted AI services</h3>
-          <p>Infrastructure and release work for a language model running on private hardware instead of a paid API. Sign-in, the model API and monitoring are separate services, reached through a tunnel so the servers stay off the public internet.</p>
-          <div class="tags"><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Cloudflare Tunnel</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item is-live" data-enter>
-        <p class="when">Sep 2026 to now</p>
-        <div>
-          <h3>Multi-cloud cost platform</h3>
-          <p>The delivery path for an API and web console. CI type-checks, runs the tests, opens every page and clicks through the main flows before a release. Production only accepts commits from main, and is smoke-tested after each deploy.</p>
-          <div class="tags"><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Helm</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item is-live" data-enter>
-        <p class="when">Sep 2026 to now</p>
-        <div>
-          <h3>Multi-tenant billing platform</h3>
-          <p>Orders, invoicing and payments for many businesses on one system. A deploy takes a backup first, ships a tagged release, checks its health over HTTPS and puts the previous release back if that check fails.</p>
-          <div class="tags"><span class="tag">Docker Compose</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Nginx</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item" data-enter>
+    <ul class="worklist" data-enter>
+      <li><a href="work.html#cost-modules">
+        <p class="when is-live">Oct 2026 to now</p>
+        <h3>Terraform modules for AWS cost control</h3>
+        <p>Fifteen small modules, each proven in a sandbox before I call it tested.</p>
+      </a></li>
+      <li><a href="work.html#ai-services">
+        <p class="when is-live">Oct 2026 to now</p>
+        <h3>Self-hosted AI services</h3>
+        <p>A language model on private hardware, with its own sign-in and monitoring.</p>
+      </a></li>
+      <li><a href="work.html#cost-platform">
+        <p class="when is-live">Sep 2026 to now</p>
+        <h3>Multi-cloud cost platform</h3>
+        <p>A release path that opens every page and clicks the main flows before shipping.</p>
+      </a></li>
+      <li><a href="work.html#billing-platform">
+        <p class="when is-live">Sep 2026 to now</p>
+        <h3>Multi-tenant billing platform</h3>
+        <p>Deploys that back up first and put the old release back if a health check fails.</p>
+      </a></li>
+      <li><a href="work.html#competition-platform">
         <p class="when">Sep 2026</p>
-        <div>
-          <h3>Live security competition platform</h3>
-          <p>Isolated practice labs, a scoreboard and monitoring for a two-day live event. I added a second domain in the final days with no downtime, including wildcard certificates for the lab addresses.</p>
-          <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Prometheus</span></div>
-        </div>
-      </div>
+        <h3>Live security competition platform</h3>
+        <p>Isolated labs for a two-day event, with a domain added days before and no downtime.</p>
+      </a></li>
+      <li><a href="work.html#research-platform">
+        <p class="when is-live">Dec 2025 to now</p>
+        <h3>Research computing platform</h3>
+        <p>Long scientific runs on services that recover on their own, tested by breaking them.</p>
+      </a></li>
+    </ul>
 
-      <div class="tl-item is-live" data-enter>
-        <p class="when">Dec 2025 to now</p>
-        <div>
-          <h3>Research computing platform</h3>
-          <p>Web, API, compute and job-queue services for long scientific runs. A watchdog restarts whatever hangs. I check that by killing and freezing each service on purpose, and I rehearse restoring the backups.</p>
-          <div class="tags"><span class="tag">Linux</span><span class="tag">systemd</span><span class="tag">Celery</span><span class="tag">PostgreSQL</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item" data-enter>
-        <p class="when">Dec 2024</p>
-        <div>
-          <h3>IoT data application</h3>
-          <p>A containerised React and Django application on EC2 and RDS, with load balancing and auto-scaling to absorb traffic spikes.</p>
-          <div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Jenkins</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item" data-enter>
-        <p class="when">Sep to Oct 2024</p>
-        <div>
-          <h3>Live IoT dashboards</h3>
-          <p>Real-time dashboards on Elastic Beanstalk with a fully managed AWS pipeline, which took 30% off deployment time.</p>
-          <div class="tags"><span class="tag">Elastic Beanstalk</span><span class="tag">CodePipeline</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item" data-enter>
-        <p class="when">Jul 2024</p>
-        <div>
-          <h3>Hardened application server</h3>
-          <p>A Django site on a dedicated server: key-only SSH, strict firewall rules, scripted deploys and round-the-clock uptime checks.</p>
-          <div class="tags"><span class="tag">Linux</span><span class="tag">Nginx</span><span class="tag">PostgreSQL</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item" data-enter>
-        <p class="when">Sep 2023</p>
-        <div>
-          <h3>Started in DevOps</h3>
-          <p>First role, on AWS: Jenkins and GitHub Actions pipelines, Terraform, and right-sizing what was already running.</p>
-          <div class="tags"><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">Terraform</span></div>
-        </div>
-      </div>
-
+    <div class="btn-row btn-row--after" data-enter>
+      <a class="btn btn--ghost" href="work.html">See how each one ships</a>
     </div>
   </div>
 </section>
@@ -249,53 +191,41 @@
       <h2>How I work</h2>
     </div>
 
-    <div class="grid grid--pair" data-enter>
-      <article class="panel strength">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>adaptability</span></div>
-        <div class="panel__body">
+    <div class="grid grid--pair principles" data-enter>
+      <article>
           <h3>The plan changes at hour 30</h3>
           <p>
             Requirements move, a provider deprecates an API, a judge changes the
             rules mid-event. I re-plan without re-panicking, and I would rather
             rewrite a module than defend one that no longer fits.
           </p>
-        </div>
       </article>
 
-      <article class="panel strength">
-        <div class="panel__bar"><i class="dot dot--warn" aria-hidden="true"></i><span>pressure</span></div>
-        <div class="panel__body">
+      <article>
           <h3>Calm is a technical skill</h3>
           <p>
             Under a deadline or an incident, the work is the same: narrow the
             blast radius, find the last thing that changed, make one change at a
             time. Speed comes from not thrashing.
           </p>
-        </div>
       </article>
 
-      <article class="panel strength">
-        <div class="panel__bar"><i class="dot" aria-hidden="true"></i><span>invention</span></div>
-        <div class="panel__body">
+      <article>
           <h3>Boring fix first, clever fix second</h3>
           <p>
             I like an original solution, but only after the obvious one has been
             ruled out on the evidence. The creative work usually turns out to be
             in the constraints, not the tooling.
           </p>
-        </div>
       </article>
 
-      <article class="panel strength">
-        <div class="panel__bar"><i class="dot" aria-hidden="true"></i><span>depth</span></div>
-        <div class="panel__body">
+      <article>
           <h3>I chase it to the root</h3>
           <p>
             I overthink problems, on purpose. A fix I cannot explain the cause of
             is a fix that comes back. Everything in the builds below has a
             written reason, including the choices I would make differently now.
           </p>
-        </div>
       </article>
     </div>
   </div>
@@ -318,7 +248,6 @@
     <div class="grid" data-enter>
 
       <a class="panel build" href="projects/multi-cloud-landing-zone.html">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>landing-zone</span></div>
         <div class="build__thumb" data-diagram="landing-zone" aria-hidden="true"><noscript><img src="assets/diagrams/landing-zone.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Multi-cloud landing zone</h3>
@@ -334,7 +263,6 @@
       </a>
 
       <a class="panel build" href="projects/aws-devsecops-pipeline.html">
-        <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>devsecops</span></div>
         <div class="build__thumb" data-diagram="devsecops" aria-hidden="true"><noscript><img src="assets/diagrams/devsecops.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>AWS DevSecOps pipeline</h3>
@@ -350,7 +278,6 @@
       </a>
 
       <a class="panel build" href="projects/hackathon-platform-48h.html">
-        <div class="panel__bar"><i class="dot dot--warn" aria-hidden="true"></i><span>hackathon</span></div>
         <div class="build__thumb" data-diagram="hackathon" aria-hidden="true"><noscript><img src="assets/diagrams/hackathon.png" alt=""></noscript></div>
         <div class="panel__body">
           <h3>Hackathon platform, 48 hours</h3>
@@ -366,7 +293,7 @@
 
     </div>
 
-    <div class="btn-row" style="margin-top:1.5rem" data-enter>
+    <div class="btn-row btn-row--after" data-enter>
       <a class="btn btn--ghost" href="projects.html">All five builds</a>
     </div>
   </div>
@@ -374,10 +301,7 @@
 
 <section class="section cta">
   <div class="shell" data-enter>
-    <div class="panel">
-      <div class="panel__bar"><i class="dot dot--ok" aria-hidden="true"></i><span>open to work</span></div>
-      <div class="panel__body">
-        <h2>Looking for someone who knows both clouds</h2>
+            <h2>Looking for someone who knows both clouds</h2>
         <p class="lede">
           I am open to remote roles and to relocating. If you want the detail
           behind any build above, ask me about it directly — that is the part I
@@ -387,8 +311,6 @@
           <a class="btn btn--primary" href="mailto:saikeshavareddych@gmail.com?subject=Role%20discussion">Email me</a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -396,7 +318,7 @@
 
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. Built as a static site, deployed from main.</p>
+    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. DevOps engineer, Hyderabad.</p>
     <div class="foot-links">
       <a href="mailto:saikeshavareddych@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>

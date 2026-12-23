@@ -1,5 +1,5 @@
 /* =========================================================================
-   Site behaviour: nav, diagram mounting, counters, skill meters, lightbox,
+   Site behaviour: nav, diagram mounting, counters, copy button, lightbox,
    case-study scrollspy. The backdrop lives in backdrop.js.
    Everything expensive is gated on visibility and on prefers-reduced-motion.
    ========================================================================= */
@@ -123,23 +123,6 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 
-  /* --- Skill meters ---------------------------------------------------- */
-  (function skills() {
-    var fills = document.querySelectorAll(".skill__fill");
-    if (!fills.length) return;
-    function fill(el) { el.style.width = (el.dataset.level || 0) + "%"; }
-    if (!("IntersectionObserver" in window)) { fills.forEach(fill); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        setTimeout(function () { fill(el); }, reduced ? 0 : Math.random() * 220);
-        io.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    fills.forEach(function (el) { io.observe(el); });
-  })();
-
   /* --- Diagram lightbox ------------------------------------------------ */
   (function lightbox() {
     var box = document.getElementById("lightbox");
@@ -221,6 +204,17 @@
       p.style.setProperty("--my", (e.clientY - r.top) + "px");
     }, { passive: true });
   }
+
+  /* --- Copy to clipboard ----------------------------------------------- */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    var label = b.textContent;
+    b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 2000); };
+      if (!navigator.clipboard) return done("Select it above to copy");
+      navigator.clipboard.writeText(b.dataset.copy).then(function () { done("Copied"); }, function () { done("Select it above to copy"); });
+    });
+  });
 
   /* --- Current year ---------------------------------------------------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {

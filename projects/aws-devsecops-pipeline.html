@@ -36,10 +36,12 @@
     </button>
     <ul class="nav-list" id="nav-list">
       <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
       <li><a href="../projects.html" aria-current="page">Builds</a></li>
       <li><a href="../architecture.html">Architecture</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="../blog.html">Writing</a></li>
+      <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -47,7 +49,7 @@
 <main id="main">
 
 <div class="shell page-head">
-  <p style="color:var(--ink-dim);font-size:var(--t-sm);margin-bottom:.75rem">
+  <p class="crumb">
     <a href="../projects.html">Builds</a> / AWS DevSecOps pipeline
   </p>
   <h1>AWS DevSecOps pipeline</h1>
@@ -108,7 +110,7 @@ release, and automatic rollback triggered by error-budget burn rather than by an
 alert someone has to read.</p>
 
 <div class="diagram" id="dg-devsecops" data-diagram="devsecops"><noscript><img src="../assets/diagrams/devsecops.png" alt="AWS DevSecOps pipeline: six delivery stages, each with a blocking security gate beneath it, over a supply-chain spine."></noscript></div>
-<p class="diagram-caption">Data flows along the animated paths. <button class="btn btn--ghost" style="min-height:36px;padding:.35rem .8rem;margin-left:.5rem" data-zoom="dg-devsecops" data-zoom-label="AWS DevSecOps pipeline, enlarged">Enlarge</button></p>
+<p class="diagram-caption">Data flows along the animated paths. <button class="btn btn--ghost btn--sm" data-zoom="dg-devsecops" data-zoom-label="AWS DevSecOps pipeline, enlarged">Enlarge</button></p>
 
 <h2 id="decisions">Decisions and trade-offs</h2>
 <p>Every one of these had a cost. Listing the cost is the point.</p>
@@ -145,7 +147,7 @@ and then you have neither the gate nor the trust to re-add it.</p>
     </article>
   </div>
 
-  <div class="btn-row" style="margin-top:3rem">
+  <div class="btn-row btn-row--after">
     <a class="btn btn--ghost" href="../projects.html">All builds</a>
     <a class="btn btn--primary" href="mailto:saikeshavareddych@gmail.com?subject=About%20the%20aws-devsecops-pipeline%20build">Ask me about this build</a>
   </div>
@@ -161,7 +163,7 @@ and then you have neither the gate nor the trust to re-add it.</p>
 
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. Built as a static site, deployed from main.</p>
+    <p>Sai Keshava Reddy Chinthala, <span data-year>2026</span>. DevOps engineer, Hyderabad.</p>
     <div class="foot-links">
       <a href="mailto:saikeshavareddych@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/saikeshavareddy/" target="_blank" rel="noopener">LinkedIn</a>
